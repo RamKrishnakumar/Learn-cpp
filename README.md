@@ -1,6 +1,6 @@
 # Learn C++ Journey & Multi-File VS Code Template
 
-A structured, multi-file C++23 workspace built to follow [LearnCpp.com](https://learncpp.com) chapter by chapter, with **one-click compiling/running in VS Code** and a clean **branch-per-chapter Git workflow** that tracks daily progress without overwriting completed chapters.
+A structured, multi-file C++23 workspace built to follow [LearnCpp.com](https://www.learncpp.com) chapter by chapter, with **one-click compiling/running in VS Code** and a clean **branch-per-chapter Git workflow** that tracks daily progress without overwriting completed chapters.
 
 ---
 
@@ -150,17 +150,39 @@ Because C++ only allows **one `main()` function** per program, each lesson gets 
 
 ---
 
-## 🌿 Daily Git & Chapter Branching Workflow
+## 🌿 Branch Architecture & Daily Git Workflow
 
-### 1. Start a New Chapter (New Branch from `master`)
+This repository uses **two permanent branches** with a strict **one-way sync rule** so the starter template stays clean forever:
+
+* **`master` (Default Branch — Clean Starter Template):**
+  * Contains **only** `.vscode/`, `.gitignore`, `README.md`, and the starter `chapter-00/` example.
+  * Anyone clicking **"Use this template"** or running `git clone` automatically gets this clean starting point.
+* **`main` (Personal Progress Archive):**
+  * Holds all your completed chapters (`chapter-00/`, `chapter-01/`, `chapter-02/`, etc.) without overwriting past work.
+* **⚠️ Strict Branching Rules:**
+  1. **NEVER merge `main` or any `chapter-*` branch into `master`.**
+  2. **One-Way Core Updates (`master` → other branches only):** Only edit `.vscode/settings.json`, `run.sh`, `run.bat`, `.gitignore`, or `README.md` on `master`, then merge `master` **into** `main` (or your active chapter branch) to pull in those config updates.
+
+---
+
+### 1. First-Time Setup After Cloning or Using Template
+Create your personal `main` archive branch from `master`:
 ```bash
 git checkout master
+git checkout -b main
+git push -u origin main
+```
+
+### 2. Start a New Chapter (Branch Off `main`)
+Always create a new chapter branch from `main` so you keep all previous chapters alongside the `.vscode/` setup:
+```bash
+git checkout main
 git checkout -b chapter-01
 mkdir chapter-01
 ```
 
-### 2. Commit & Push Each Topic Daily
-After completing a lesson (e.g., `1.1`, `1.2`), commit and push to your chapter branch:
+### 3. Commit & Push Each Topic Daily
+After completing a lesson (e.g., `1.1`, `1.2`), commit and push to your active chapter branch to update your GitHub contribution graph:
 ```bash
 git add chapter-01/
 git commit -m "Chapter 1.1: Statements and the structure of a program"
@@ -168,12 +190,20 @@ git push -u origin chapter-01
 ```
 *(For subsequent lessons in the same chapter, simply run `git push`.)*
 
-### 3. Complete a Chapter & Merge into `master`
-Once all lessons in the chapter are finished, merge the chapter folder into `master` without affecting previous chapters:
+### 4. Complete a Chapter & Merge into `main`
+Once all lessons in the chapter are finished, merge the chapter folder into `main` (and **never** `master`):
 ```bash
-git checkout master
+git checkout main
 git merge chapter-01
-git push origin master
+git push origin main
+```
+
+### 5. Syncing Core Settings Updates (`master` → `main` / Active Chapter)
+Whenever you improve `.vscode/settings.json`, runner scripts, or `README.md` on `master`, pull those updates into `main` (and your current chapter branch):
+```bash
+git checkout main
+git merge master
+git push origin main
 ```
 
 ---
