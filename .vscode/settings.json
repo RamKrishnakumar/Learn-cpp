@@ -1,8 +1,19 @@
+// {
+//     "code-runner.executorMap": {
+//         "cpp": "setopt NULL_GLOB; cd $dir && [[ $(basename \"$PWD\") == lession_* || $(basename \"$PWD\") == lesson_* ]] && cd ..; clang++ -std=c++23 -Wall -Wextra *.cpp */*.cpp -o main && ./main"
+//     },
+//     "code-runner.runInTerminal": true,
+//     "code-runner.saveFileBeforeRun": true,
+//     "code-runner.clearPreviousOutput": true,
+//     "code-runner.showExecutionMessage": false
+// }
+
 {
     "code-runner.executorMap": {
-        "cpp":"cd $dir && clang++ -std=c++23 -Wall -Wextra *.cpp -o main && ./main"
+        "cpp": "zsh \"$workspaceRoot/.vscode/run.sh\" $dir"
     },
     "code-runner.runInTerminal": true,
     "code-runner.saveFileBeforeRun": true,
-    "code-runner.clearPreviousOutput": true
+    "code-runner.clearPreviousOutput": true,
+    "code-runner.showExecutionMessage": false
 }
