@@ -1,0 +1,8 @@
+{
+    "code-runner.executorMap": {
+        "cpp":"cd $dir && clang++ -std=c++23 -Wall -Wextra *.cpp -o main && ./main"
+    },
+    "code-runner.runInTerminal": true,
+    "code-runner.saveFileBeforeRun": true,
+    "code-runner.clearPreviousOutput": true
+}
